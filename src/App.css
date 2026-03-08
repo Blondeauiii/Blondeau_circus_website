@@ -1,0 +1,517 @@
+/* Style inspiré de zhou-xian.com : minimal, aéré, typographie soignée */
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --color-text: #f3e9e9;
+  --color-text-muted: #555;
+  --color-bg: #2b1c1c;
+  --color-border: #b8b6b6;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif, Liberation Serif;
+  --max-width: 1200px;
+  --space: 1.5rem;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.App {
+  min-height: 100vh;
+  background-image: url('./assets/bg001.png');
+  background-size: cover;      /* L'image couvre tout l'écran */
+  background-position: center; /* Centre l'image */
+  background-repeat: no-repeat;
+  min-height: 100vh;           /* Prend toute la hauteur de la vue */
+  width: 100%;
+}
+
+
+/* ----- Header / Nav ----- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 10, 10, 0.95);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
+}
+
+.site-nav {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: var(--space) 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-logo {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.site-logo:hover {
+  color: var(--color-text-muted);
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: var(--color-text);
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--color-text);
+}
+
+@media (max-width: 640px) {
+  .menu-toggle {
+    display: flex;
+  }
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .nav-links.open {
+    max-height: 280px;
+  }
+  .nav-links li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .nav-links li:last-child {
+    border-bottom: none;
+  }
+}
+
+/* ----- Sections communes ----- */
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 4rem 24px;
+}
+
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* ----- Hero ----- */
+.hero {
+  padding: 2rem 24px 4rem;
+  text-align: center;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.hero-banner {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.hero-image {
+  width: 100%;
+  display: block;
+  height: auto;
+  min-height: 280px;
+  object-fit: cover;
+}
+
+.hero-banner__bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 1.5rem 1.5rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.4) 50%, transparent);
+  color: var(--color-text);
+}
+
+.hero-banner__bottom .hero-tagline {
+  margin: 0 0 0.35rem;
+  color: inherit;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-banner__bottom .hero-sub {
+  margin: 0 0 rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+
+.hero-tagline {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.hero-sub {
+  font-size: 1rem;
+}
+
+/* Boîte glassy réseaux sociaux en bas de la bannière */
+.social-glassy-box {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+.social-glassy-box__icons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.social-glassy-box__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--color-text);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.social-glassy-box__btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+.social-glassy-box__btn img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.social-glassy-box__subtext {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 640px) {
+  .hero-tagline {
+    font-size: 2.5rem;
+  }
+}
+
+/* ----- Intro ----- */
+.intro p {
+  margin: 0 0 1rem;
+  color: var(--color-text);
+}
+
+.intro p:last-child {
+  margin-bottom: 0;
+}
+
+/* ----- Galerie (aperçu accueil) ----- */
+.gallery-preview {
+  border-top: 1px solid var(--color-border);
+}
+
+.gallery-preview p {
+  margin-bottom: 1rem;
+  color: var(--color-text-muted);
+}
+
+.btn-gallery {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-gallery:hover {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+/* ----- Page Galerie ----- */
+.page-galerie {
+  min-height: 60vh;
+}
+
+.galerie-header {
+  text-align: center;
+  padding-bottom: 2rem;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  margin: 0 0 0.5rem;
+  color: var(--color-text);
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.gallery-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px 4rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.gallery-grid--page {
+  gap: 1.25rem;
+}
+
+.gallery-grid img,
+.gallery-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  
+}
+
+.gallery-item {
+  margin: 0;
+  
+}
+
+@media (min-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .gallery-grid img,
+  .gallery-item img {
+    height: 220px;
+  }
+}
+
+/* ----- Page Projets ----- */
+.page-projects {
+  min-height: 60vh;
+}
+
+.projects-header {
+  text-align: center;
+  padding-bottom: 2rem;
+}
+
+.projects-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+.project-card {
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.project-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin: 0 0 0.75rem;
+  color: var(--color-text);
+}
+
+.project-card__description {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.projects-back {
+  margin: 0;
+  text-align: center;
+}
+
+/* ----- Spectacles / Accordéon ----- */
+.spectacles .accordion-wrapper {
+  margin-top: 1rem;
+}
+
+.spectacles .accordion-title {
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.spectacles .accordion-content {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.spectacles .accordion {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.spectacles .accordion-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.spectacles .accordion-item:last-child {
+  border-bottom: none;
+}
+
+/* ----- Contact ----- */
+.contact {
+  border-top: 1px solid var(--color-border);
+}
+
+.contact p {
+  margin: 0 0 1rem;
+  color: var(--color-text-muted);
+}
+
+/* ----- Boutons réseaux sociaux (style zhou-xian) ----- */
+.social-buttons {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: transparent;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.social-btn:hover {
+  color: var(--color-text);
+  border-color: var(--color-text-muted);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.social-btn__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.social-btn__icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.social-btn__label {
+  font-size: 0.9rem;
+}
+
+/* ----- Footer ----- */
+.site-footer {
+  text-align: center;
+  padding: 2rem 24px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.site-footer p {
+  margin: 0;
+}

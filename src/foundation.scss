@@ -1,0 +1,15 @@
+// src/foundation.scss
+@import 'foundation-sites/scss/foundation';
+
+// Style minimal (inspiré zhou-xian)
+$primary-color: #1a1a1a;
+$secondary-color: #555;
+$accordion-background: #fafafa;
+$accordion-content-background: #fff;
+$accordion-border: 1px solid #eee;
+
+// Import Foundation components (grille + accordéon)
+@include foundation-global-styles;
+@include foundation-grid;
+@include foundation-accordion;
+@include foundation-visibility-classes;
